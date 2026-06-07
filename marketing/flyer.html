@@ -1,0 +1,707 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Compounding Intelligence Flyer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&family=Playfair+Display:ital,wght@0,700;1,700;1,800;1,900&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --bg-dark: #07101f;
+    --bg-gradient: radial-gradient(circle at center, #0c2040 0%, #050b14 100%);
+    --gold: #e5c378;
+    --gold-light: #f7e0a3;
+    --blue-glow: #4ecdc4;
+    --white: #ffffff;
+    --gray: #a0aabf;
+  }
+
+  @page { size: 8.5in 11in; margin: 0; }
+
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    background: var(--bg-dark);
+    font-family: 'Inter', sans-serif;
+    color: var(--white);
+    display: flex;
+    justify-content: center;
+    -webkit-font-smoothing: antialiased;
+  }
+  .flyer-container {
+    width: 8.5in;
+    height: 11in;
+    /* Brain image as background, behind a deep navy overlay so text reads */
+    background:
+      linear-gradient(rgba(7, 16, 31, 0.90) 0%, rgba(7, 16, 31, 0.93) 50%, rgba(5, 11, 20, 0.96) 100%),
+      url('brain_network_img.png');
+    background-size: cover, 92% auto;
+    background-position: center, center 28%;
+    background-repeat: no-repeat, no-repeat;
+    position: relative;
+    overflow: hidden;
+    padding: 30px 38px 28px 38px;
+    display: flex;
+    flex-direction: column;
+  }
+
+  /* --- HEADER --- */
+  .top-bar {
+    text-align: center;
+    font-size: 13px;
+    color: var(--gold-light);
+    margin-bottom: 12px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    font-weight: 700;
+  }
+
+  .headline {
+    text-align: center;
+    font-size: 64px;
+    font-weight: 900;
+    line-height: 1.0;
+    letter-spacing: -0.022em;
+    margin: 0 0 14px 0;
+  }
+  .headline .ivy,
+  .pull-quote .accent {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    color: var(--gold);
+    font-weight: 900;
+  }
+
+  .sub-headline {
+    text-align: center;
+    font-size: 19px;
+    font-weight: 500;
+    margin-bottom: 18px;
+    color: rgba(255,255,255,0.95);
+    max-width: 6.8in;
+    margin-left: auto;
+    margin-right: auto;
+    line-height: 1.32;
+  }
+  .sub-headline .gold-text { color: var(--gold); font-weight: 700; }
+
+  /* INSTRUCTOR LINE — replaces hero photo card */
+  .instructor-line {
+    text-align: center;
+    font-size: 13.5px;
+    color: var(--white);
+    margin-bottom: 20px;
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+    font-weight: 600;
+  }
+  .instructor-line span { color: var(--gold); margin: 0 4px; }
+  .instructor-line strong { color: var(--gold-light); font-weight: 800; }
+
+  .badge {
+    display: table;
+    margin: 0 auto 14px auto;
+    border: 1px solid var(--gold);
+    border-radius: 50px;
+    padding: 5px 18px;
+    font-size: 11px;
+    font-weight: 700;
+    letter-spacing: 1.2px;
+    color: var(--white);
+    text-transform: uppercase;
+  }
+  .badge span { color: var(--gold); }
+
+  /* --- HERO IMAGES --- */
+  .hero-section {
+    display: grid;
+    grid-template-columns: 1fr 1.5fr;
+    gap: 16px;
+    margin-bottom: 8px;
+    align-items: start;
+  }
+  .instructor-card {
+    border: 2px solid var(--gold);
+    padding: 4px;
+    background: #000;
+    height: 178px;
+    box-sizing: content-box;
+  }
+  .instructor-card img {
+    width: 100%;
+    height: 178px;
+    object-fit: cover;
+    object-position: 50% 18%;
+    display: block;
+  }
+  .instructor-caption {
+    margin-top: 6px;
+    font-size: 13px;
+    color: var(--white);
+    text-align: center;
+  }
+  .instructor-caption span { color: var(--gold); }
+
+  .ai-graphic {
+    position: relative;
+    border: 2px solid var(--gold);
+    padding: 0;
+    background-color: #06182e;
+    background-image: url('brain_network_img.png');
+    background-repeat: no-repeat;
+    background-position: center center;
+    background-size: contain;
+    height: 186px;
+    overflow: hidden;
+    box-sizing: content-box;
+  }
+
+  /* --- PULL QUOTE --- */
+  .pull-quote {
+    text-align: center;
+    border: 1.5px solid rgba(78, 205, 196, 0.6);
+    background: linear-gradient(90deg, rgba(78, 205, 196, 0.10) 0%, rgba(78, 205, 196, 0.02) 50%, rgba(78, 205, 196, 0.10) 100%);
+    padding: 14px 20px;
+    font-size: 30px;
+    font-weight: 700;
+    margin-bottom: 22px;
+    border-radius: 4px;
+    line-height: 1.16;
+    letter-spacing: -0.008em;
+  }
+
+  /* --- PRIMARY CTA STRIP — TIERED PRICING --- */
+  .cta-strip {
+    display: grid;
+    grid-template-columns: 1fr 1fr auto;
+    align-items: stretch;
+    gap: 10px;
+    padding: 8px 14px;
+    margin-bottom: 10px;
+    border: 2px solid var(--gold);
+    border-radius: 6px;
+    background: linear-gradient(90deg, rgba(229, 195, 120, 0.14) 0%, rgba(229, 195, 120, 0.04) 100%);
+  }
+  .tier {
+    padding: 6px 11px;
+    border-radius: 4px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+  }
+  .tier.featured {
+    background: rgba(229, 195, 120, 0.14);
+    border: 1px solid rgba(229, 195, 120, 0.55);
+  }
+  .tier-badge {
+    position: absolute;
+    top: -10px;
+    right: 8px;
+    background: var(--gold);
+    color: #1a1a1a;
+    font-size: 8px;
+    font-weight: 900;
+    letter-spacing: 1.5px;
+    padding: 2px 8px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+  .tier-name {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+  }
+  .tier-price {
+    font-family: 'Inter', sans-serif;
+    font-size: 40px;
+    font-weight: 900;
+    color: var(--white);
+    line-height: 1;
+    letter-spacing: -0.018em;
+  }
+  .tier-desc {
+    font-size: 14px;
+    color: var(--gold-light);
+    margin-top: 6px;
+    line-height: 1.3;
+  }
+  .cta-action {
+    align-self: center;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 4px;
+    padding-left: 6px;
+    border-left: 1px solid rgba(229, 195, 120, 0.3);
+  }
+  .cta-action .cta-rsvp-label {
+    font-size: 13px;
+    font-weight: 800;
+    letter-spacing: 2px;
+    color: var(--gold);
+    text-transform: uppercase;
+  }
+  .cta-action .cta-url {
+    font-size: 14px;
+    font-weight: 700;
+    color: var(--white);
+    letter-spacing: -0.005em;
+  }
+  .cta-qr {
+    width: 78px;
+    height: 78px;
+    background: #fff;
+    padding: 3px;
+    flex-shrink: 0;
+    box-sizing: content-box;
+  }
+
+  /* --- OUTCOMES STRIP (what your kid leaves with) --- */
+  .outcomes {
+    margin-bottom: 22px;
+    border: 1.5px solid rgba(229, 195, 120, 0.55);
+    background: rgba(229, 195, 120, 0.08);
+    border-radius: 4px;
+    padding: 14px 18px 12px 18px;
+  }
+  .outcomes-label {
+    text-align: center;
+    font-size: 14px;
+    font-weight: 800;
+    letter-spacing: 2.5px;
+    color: var(--gold);
+    margin-bottom: 12px;
+    text-transform: uppercase;
+  }
+  .outcomes-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    align-items: center;
+  }
+  .outcome {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+  .outcome-num {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 900;
+    color: var(--gold);
+    font-size: 36px;
+    line-height: 1;
+    flex-shrink: 0;
+  }
+  .outcome-text {
+    font-size: 17px;
+    line-height: 1.38;
+    color: var(--white);
+    font-weight: 500;
+  }
+  .outcome-text strong { color: var(--gold-light); }
+
+  /* --- 3 PILLARS (WHY THIS INSTRUCTOR) --- */
+  .pillars {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 22px;
+    margin-bottom: 22px;
+    align-items: center;
+  }
+  .pillar {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+  }
+  .pillar .number {
+    font-family: 'Playfair Display', serif;
+    font-size: 54px;
+    font-style: italic;
+    font-weight: 800;
+    color: var(--gold);
+    line-height: 0.8;
+    flex-shrink: 0;
+  }
+  .pillar .title {
+    font-size: 20px;
+    font-weight: 700;
+    line-height: 1.18;
+    color: var(--white);
+  }
+  .pillar p {
+    font-size: 10.5px;
+    color: var(--gray);
+    line-height: 1.45;
+    margin: 0;
+    clear: both;
+    padding-top: 6px;
+  }
+
+  /* --- TESTIMONIAL --- */
+  .testimonial {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    padding: 14px 18px;
+    margin-bottom: 22px;
+    background: rgba(78, 205, 196, 0.08);
+    border-left: 4px solid var(--blue-glow);
+    border-radius: 2px;
+  }
+  .testimonial .qmark {
+    font-family: 'Playfair Display', serif;
+    font-style: italic;
+    font-weight: 900;
+    color: var(--blue-glow);
+    font-size: 70px;
+    line-height: 0.6;
+    margin-top: 10px;
+    flex-shrink: 0;
+  }
+  .testimonial .tbody {
+    font-size: 17px;
+    line-height: 1.42;
+    color: var(--white);
+    font-style: italic;
+    flex: 1;
+  }
+  .testimonial .tauthor {
+    margin-top: 8px;
+    font-size: 14px;
+    color: var(--gold-light);
+    font-style: normal;
+    font-weight: 700;
+    letter-spacing: 0.4px;
+  }
+
+  /* --- FOOTER / LOGISTICS --- */
+  .footer-section {
+    border-top: 1px solid rgba(255,255,255,0.12);
+    padding-top: 12px;
+    margin-top: auto;
+  }
+  .logistics-table {
+    width: 100%;
+    font-size: 16px;
+    border-collapse: collapse;
+  }
+  .logistics-table td {
+    padding: 6px 0;
+    vertical-align: top;
+  }
+  .logistics-table .label {
+    font-weight: 800;
+    width: 100px;
+    color: var(--gold-light);
+    letter-spacing: 0.7px;
+    text-transform: uppercase;
+    font-size: 14px;
+  }
+  .cta-section h3 {
+    font-size: 16px;
+    margin: 0 0 6px 0;
+    color: var(--gold);
+    letter-spacing: 1.5px;
+    text-transform: uppercase;
+  }
+  .cta-section p {
+    font-size: 12px;
+    margin: 0 0 3px 0;
+  }
+  .cta-section .website {
+    font-size: 14px;
+    font-weight: 800;
+    margin-top: 8px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+  }
+  .qr-placeholder {
+    width: 70px;
+    height: 70px;
+    background: #fff;
+    display: inline-block;
+    padding: 3px;
+    box-sizing: content-box;
+    object-fit: contain;
+    flex-shrink: 0;
+  }
+
+  .bottom-bar {
+    margin-top: 12px;
+    text-align: center;
+    font-size: 10.5px;
+    color: var(--gold-light);
+    border-top: 1px solid rgba(229, 195, 120, 0.3);
+    padding-top: 8px;
+    letter-spacing: 0.5px;
+  }
+
+  /* ===== MOBILE / NARROW SCREEN OPTIMIZATION ===== */
+  /* Print PDF generation continues to use the fixed 8.5x11 layout above.
+     This block only activates on screen viewports under 820px. */
+  @media screen and (max-width: 820px) {
+    html, body { background: var(--bg-dark); }
+    body { display: block; }
+
+    .flyer-container {
+      width: 100%;
+      height: auto;
+      min-height: 100vh;
+      padding: 20px 16px 32px 16px;
+      display: block;
+    }
+
+    /* HEADER */
+    .top-bar {
+      text-align: center;
+      font-size: 11px;
+      margin-bottom: 14px;
+    }
+    .headline {
+      font-size: 38px;
+      line-height: 1.05;
+      margin-bottom: 10px;
+    }
+    .sub-headline {
+      font-size: 15px;
+      margin-bottom: 16px;
+      padding: 0 4px;
+    }
+
+    /* HERO — stack vertically */
+    .hero-section {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .instructor-card,
+    .instructor-card img {
+      height: 240px;
+    }
+    .ai-graphic {
+      height: 260px;
+    }
+    .instructor-caption {
+      font-size: 12.5px;
+    }
+
+    /* PULL QUOTE */
+    .pull-quote {
+      font-size: 22px;
+      padding: 14px 14px;
+      line-height: 1.22;
+    }
+
+    /* PILLARS — stack 3-up to 1-up */
+    .pillars {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      margin-bottom: 16px;
+    }
+    .pillar {
+      padding: 10px 12px;
+      background: rgba(229, 195, 120, 0.05);
+      border-left: 3px solid var(--gold);
+      border-radius: 3px;
+    }
+    .pillar .number { font-size: 36px; }
+    .pillar .title { font-size: 16px; }
+
+    /* TESTIMONIAL */
+    .testimonial {
+      padding: 14px 16px;
+      gap: 10px;
+    }
+    .testimonial .qmark { font-size: 44px; margin-top: 4px; }
+    .testimonial .tbody { font-size: 14.5px; line-height: 1.5; }
+    .testimonial .tauthor { font-size: 12px; margin-top: 8px; }
+
+    /* OUTCOMES — stack */
+    .outcomes { padding: 14px 14px 12px 14px; }
+    .outcomes-label { font-size: 12px; letter-spacing: 2px; margin-bottom: 10px; }
+    .outcomes-grid {
+      grid-template-columns: 1fr;
+      gap: 12px;
+    }
+    .outcome-num { font-size: 28px; }
+    .outcome-text { font-size: 14.5px; line-height: 1.4; }
+
+    /* CTA — stack the two tiers and the QR/url block */
+    .cta-strip {
+      grid-template-columns: 1fr;
+      gap: 12px;
+      padding: 14px 14px;
+    }
+    .tier { padding: 10px 12px; text-align: left; }
+    .tier-name { font-size: 11px; }
+    .tier-price { font-size: 32px; }
+    .tier-desc { font-size: 12px; }
+    .cta-action {
+      flex-direction: row;
+      justify-content: center;
+      align-items: center;
+      gap: 14px;
+      padding-left: 0;
+      padding-top: 10px;
+      border-left: none;
+      border-top: 1px solid rgba(229, 195, 120, 0.3);
+    }
+    .cta-action .cta-rsvp-label { font-size: 11px; }
+    .cta-action .cta-url { font-size: 14px; }
+    .cta-qr { width: 96px; height: 96px; }
+
+    /* FOOTER — stack the 4-cell logistics into 2 rows */
+    .footer-section { padding-top: 14px; }
+    .logistics-table { font-size: 14px; }
+    .logistics-table .label {
+      font-size: 11px;
+      width: 78px;
+      padding-right: 8px;
+    }
+    /* On mobile, restructure the 2x4 table into stacked rows visually */
+    .logistics-table tr { display: block; margin-bottom: 6px; }
+    .logistics-table td {
+      display: inline-block;
+      padding: 3px 0;
+    }
+    .logistics-table td:nth-child(3),
+    .logistics-table td:nth-child(4) {
+      padding-left: 0 !important;
+      display: block;
+    }
+    .logistics-table td:nth-child(3) {
+      margin-top: 6px;
+    }
+
+    .bottom-bar { display: none; }
+  }
+
+  /* Tablet sweet spot — between phone and full letter */
+  @media screen and (min-width: 821px) and (max-width: 1100px) {
+    body { padding: 16px 0; }
+    .flyer-container {
+      width: 100%;
+      max-width: 720px;
+      height: auto;
+    }
+  }
+</style>
+</head>
+<body>
+<div class="flyer-container">
+
+  <!-- HEADER -->
+  <div class="top-bar">
+    Live 2-Session Workshop · For Students 14–20+
+  </div>
+
+  <h1 class="headline">How to use AI like an<br><span class="ivy">Ivy League</span> student.</h1>
+
+  <div class="sub-headline">
+    The system <span class="gold-text">Brian used at Yale</span> to land in rooms with PhDs and professors — taught to your kid in two 90-minute live sessions on Zoom.
+  </div>
+
+  <!-- INSTRUCTOR LINE (no photo — brain image is now the background) -->
+  <div class="instructor-line">
+    Your Instructor <span>●</span> <strong>Brian Di Bassinga</strong> · Yale '26
+  </div>
+
+  <!-- 1. PULL QUOTE (HOOK) -->
+  <div class="pull-quote">
+    If your kid isn't <span class="accent">outsmarting</span> the room with AI,<br>
+    they're already <span class="accent">behind</span>.
+  </div>
+
+  <!-- 2. PILLARS (CASE — context → guide → urgency) -->
+  <div class="pillars">
+    <div class="pillar">
+      <span class="number">01</span>
+      <span class="title">I didn't predict the change. I lived through it.</span>
+    </div>
+    <div class="pillar">
+      <span class="number">02</span>
+      <span class="title">Taught by a recent Yale grad. Not a guru.</span>
+    </div>
+    <div class="pillar">
+      <span class="number">03</span>
+      <span class="title">The window is closing.</span>
+    </div>
+  </div>
+
+  <!-- 3. TESTIMONIAL (PROOF) -->
+  <div class="testimonial">
+    <div class="qmark">"</div>
+    <div class="tbody">
+      Brian completely changed my academic trajectory. He introduced me to my current field — computational biology — and guided me through the sharp learning curve. He taught me how to produce work efficiently with AI <span class="accent" style="font-family:'Playfair Display',serif; font-style:italic; color:var(--gold); font-weight:900;">without sacrificing my growth</span> — using it as a tool to learn what to implement, how to implement it, and why.
+      <div class="tauthor">— Zack · Yale '29 · D1 Athlete · Computational Biology Research Assistant</div>
+    </div>
+  </div>
+
+  <!-- 4. OUTCOMES (TANGIBLE VALUE — what your kid leaves with) -->
+  <div class="outcomes">
+    <div class="outcomes-label">What Your Kid Leaves With — By Day 2</div>
+    <div class="outcomes-grid">
+      <div class="outcome">
+        <span class="outcome-num">①</span>
+        <span class="outcome-text"><strong>A portfolio piece</strong> built with AI.</span>
+      </div>
+      <div class="outcome">
+        <span class="outcome-num">②</span>
+        <span class="outcome-text"><strong>A first move in their field, scheduled.</strong></span>
+      </div>
+      <div class="outcome">
+        <span class="outcome-num">③</span>
+        <span class="outcome-text"><strong>A 60-second video</strong> your kid records, explaining how they now use AI to learn.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- 5. PRIMARY CTA — TIERED PRICING -->
+  <a href="https://luma.com/1wanhmkn" class="cta-strip" style="text-decoration:none; color:inherit;">
+    <div class="tier">
+      <div class="tier-name">Group Cohort</div>
+      <div class="tier-price">$297</div>
+      <div class="tier-desc">Two 90-min live workshop sessions</div>
+    </div>
+    <div class="tier featured">
+      <div class="tier-name">+ 1:1 Coaching</div>
+      <div class="tier-price" style="font-size:22px; letter-spacing:0.5px;">Upon Request</div>
+      <div class="tier-desc">Guidance for specific project</div>
+    </div>
+    <div class="cta-action">
+      <div class="cta-rsvp-label">Reserve</div>
+      <img src="rsvp-qr.png" alt="QR code linking to https://luma.com/1wanhmkn" class="cta-qr">
+      <div class="cta-url">luma.com/1wanhmkn</div>
+    </div>
+  </a>
+
+  <!-- 6. FOOTER (REFERENCE — when, where, cost) -->
+  <div class="footer-section">
+    <table class="logistics-table">
+      <tr>
+        <td class="label">Session 1</td>
+        <td>Fri, Jun 12 · 10:30 AM – 12:00 PM EST</td>
+        <td class="label" style="padding-left:20px;">Where</td>
+        <td>Live on Zoom (link via Luma)</td>
+      </tr>
+      <tr>
+        <td class="label">Session 2</td>
+        <td>Sat, Jun 13 · 10:30 AM – 12:00 PM EST</td>
+        <td class="label" style="padding-left:20px;">Cohort</td>
+        <td>Limited to 15 students</td>
+      </tr>
+    </table>
+  </div>
+
+</div>
+</body>
+</html>

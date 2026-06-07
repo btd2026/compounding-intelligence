@@ -1,0 +1,44 @@
+# OS junk
+.DS_Store
+Thumbs.db
+
+# Editor/IDE
+.vscode/
+.idea/
+*.swp
+*~
+
+# Office app lock + temp files
+.~lock.*
+~$*.docx
+~$*.xlsx
+~$*.pptx
+lu*.tmp
+*.tmp
+
+# Node (curriculum/_build, future website/)
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+package-lock.json.bak
+
+# Build outputs (regenerable from _build scripts)
+# Uncomment if you want PDFs out of git:
+# *.pdf
+
+# Env / secrets
+.env
+.env.local
+.env.*.local
+*.key
+*.pem
+
+# Future website build artifacts (Astro / Next / Vite defaults)
+website/dist/
+website/.astro/
+website/.next/
+website/node_modules/
+
+# Misc
+*.log
